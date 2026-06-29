@@ -1,0 +1,27 @@
+{
+  "timestamp": "2026-06-28T19:07:48.119099",
+  "mode": "synthetic",
+  "total_runtime_seconds": 113.9,
+  "phases": {
+    "baselines": {
+      "status": "success",
+      "elapsed": 51.7
+    },
+    "fusion": {
+      "status": "success",
+      "elapsed": 19.5
+    },
+    "drift": {
+      "status": "success",
+      "elapsed": 15.4
+    },
+    "explainability": {
+      "status": "success",
+      "elapsed": 18.7
+    },
+    "statistical": {
+      "status": "success",
+      "elapsed": null
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "static_metrics": [
+    {
+      "pr_auc": 0.44479295101480204,
+      "f1": 0.48484848484848486,
+      "mcc": 0.4734984263717222,
+      "fpr": 0.01226158038147139,
+      "tpr": 0.5,
+      "precision": 0.47058823529411764,
+      "recall": 0.5,
+      "brier_score": 0.02382433623963045,
+      "expected_cost": 0.7733333333333333,
+      "tp": 8,
+      "fp": 9,
+      "tn": 725,
+      "fn": 8,
+      "threshold": 0.5,
+      "window": 0,
+      "model": "HFFL_static"
+    },
+    {
+      "pr_auc": 0.26686697569529677,
+      "f1": 0.10852713178294573,
+      "mcc": 0.10105673532642649,
+      "fpr": 0.01875,
+      "tpr": 0.06363636363636363,
+      "precision": 0.3684210526315789,
+      "recall": 0.06363636363636363,
+      "brier_score": 0.1327974311006888,
+      "expected_cost": 19.986666666666668,
+      "tp": 7,
+      "fp": 12,
+      "tn": 628,
+      "fn": 103,
+      "threshold": 0.5,
+      "window": 1,
+      "model": "HFFL_static"
+    },
+    {
+      "pr_auc": 0.22989426270248042,
+      "f1": 0.2950191570881226,
+      "mcc": 0.02777591592417691,
+      "fpr": 0.49586776859504134,
+      "tpr": 0.5310344827586206,
+      "precision": 0.20424403183023873,
+      "recall": 0.5310344827586206,
+      "brier_score": 0.2858582337872243,
+      "expected_cost": 11.333333333333334,
+      "tp": 77,
+      "fp": 300,
+      "tn": 305,
+      "fn": 68,
+      "threshold": 0.5,
+      "window": 2,
+      "model": "HFFL_static"
+    }
+  ],
+  "dynamic_metrics": [
+    {
+      "pr_auc": 0.44479295101480204,
+      "f1": 0.48484848484848486,
+      "mcc": 0.4734984263717222,
+      "fpr": 0.01226158038147139,
+      "tpr": 0.5,
+      "precision": 0.47058823529411764,
+      "recall": 0.5,
+      "brier_score": 0.02382433623963045,
+      "expected_cost": 0.7733333333333333,
+      "tp": 8,
+      "fp": 9,
+      "tn": 725,
+      "fn": 8,
+      "threshold": 0.5,
+      "window": 0,
+      "model": "HFFL_dynamic",
+      "drift_detected": false,
+      "w_supervised": 0.8,
+      "w_anomaly": 0.2
+    },
+    {
+      "pr_auc": 0.2484239951307195,
+      "f1": 0.3797909407665505,
+      "mcc": 0.31772506705674214,
+      "fpr": 0.5546875,
+      "tpr": 0.990909090909091,
+      "precision": 0.2349137931034483,
+      "recall": 0.990909090909091,
+      "brier_score": 0.2647834587498531,
+      "expected_cost": -4.866666666666666,
+      "tp": 109,
+      "fp": 355,
+      "tn": 285,
+      "fn": 1,
+      "threshold": 0.5,
+      "window": 1,
+      "model": "HFFL_dynamic",
+      "drift_detected": true,
+      "w_supervised": 0.4,
+      "w_anomaly": 0.6
+    },
+    {
+      "pr_auc": 0.22989426270248042,
+      "f1": 0.2950191570881226,
+      "mcc": 0.02777591592417691,
+      "fpr": 0.49586776859504134,
+      "tpr": 0.5310344827586206,
+      "precision": 0.20424403183023873,
+      "recall": 0.5310344827586206,
+      "brier_score": 0.2858582337872243,
+      "expected_cost": 11.333333333333334,
+      "tp": 77,
+      "fp": 300,
+      "tn": 305,
+      "fn": 68,
+      "threshold": 0.5,
+      "window": 2,
+      "model": "HFFL_dynamic",
+      "drift_detected": false,
+      "w_supervised": 0.8,
+      "w_anomaly": 0.2
+    }
+  ],
+  "weight_log": [
+    {
+      "window": 0,
+      "w_supervised": 0.8,
+      "w_anomaly": 0.2,
+      "drift_detected": false
+    },
+    {
+      "window": 1,
+      "w_supervised": 0.4,
+      "w_anomaly": 0.6,
+      "drift_detected": true
+    },
+    {
+      "window": 2,
+      "w_supervised": 0.8,
+      "w_anomaly": 0.2,
+      "drift_detected": false
+    }
+  ],
+  "drift_points": [
+    1
+  ],
+  "static_stability": {
+    "f1_std": 0.15363456279013954,
+    "f1_mean": 0.29613159123985106,
+    "pr_auc_std": 0.09381191610984344,
+    "pr_auc_mean": 0.31385139647085974,
+    "degradation_rate": -0.09491466388018117
+  },
+  "dynamic_stability": {
+    "f1_std": 0.0776448585652083,
+    "f1_mean": 0.3865528609010527,
+    "pr_auc_std": 0.09723143299321313,
+    "pr_auc_mean": 0.30770373628266734,
+    "degradation_rate": -0.09491466388018105
+  }
+}

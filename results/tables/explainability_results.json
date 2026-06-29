@@ -1,0 +1,154 @@
+{
+  "window_reports": [
+    {
+      "top_features": [
+        "V2",
+        "V13",
+        "V4",
+        "V3",
+        "card_type",
+        "V7",
+        "device_type",
+        "V29",
+        "V30",
+        "V19",
+        "V25",
+        "email_domain",
+        "V28",
+        "V24",
+        "V27"
+      ],
+      "plot_paths": {
+        "beeswarm": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_1\\shap_beeswarm.png",
+        "summary_bar": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_1\\shap_summary_bar.png",
+        "waterfall_fraud": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_1\\shap_waterfall_fraud.png",
+        "waterfall_legit": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_1\\shap_waterfall_legit.png"
+      }
+    },
+    {
+      "top_features": [
+        "V2",
+        "V13",
+        "V4",
+        "V3",
+        "V7",
+        "card_type",
+        "device_type",
+        "email_domain",
+        "V29",
+        "V19",
+        "V28",
+        "V25",
+        "V30",
+        "V26",
+        "V27"
+      ],
+      "plot_paths": {
+        "beeswarm": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_2\\shap_beeswarm.png",
+        "summary_bar": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_2\\shap_summary_bar.png",
+        "waterfall_fraud": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_2\\shap_waterfall_fraud.png",
+        "waterfall_legit": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_2\\shap_waterfall_legit.png"
+      }
+    },
+    {
+      "top_features": [
+        "V13",
+        "V2",
+        "V4",
+        "V3",
+        "V7",
+        "card_type",
+        "device_type",
+        "email_domain",
+        "V29",
+        "V24",
+        "V25",
+        "V28",
+        "V26",
+        "V30",
+        "V27"
+      ],
+      "plot_paths": {
+        "beeswarm": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_3\\shap_beeswarm.png",
+        "summary_bar": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_3\\shap_summary_bar.png",
+        "waterfall_fraud": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_3\\shap_waterfall_fraud.png",
+        "waterfall_legit": "C:\\Users\\Hp\\OneDrive\\Desktop\\fraud-drift\\results\\figures\\shap_window_3\\shap_waterfall_legit.png"
+      }
+    }
+  ],
+  "stability": {
+    "jaccard_per_pair": [
+      0.875,
+      0.875
+    ],
+    "mean_jaccard": 0.875,
+    "top_features_per_window": [
+      [
+        "V2",
+        "V3",
+        "V4",
+        "V7",
+        "V13",
+        "V19",
+        "V24",
+        "V25",
+        "V27",
+        "V28",
+        "V29",
+        "V30",
+        "card_type",
+        "email_domain",
+        "device_type"
+      ],
+      [
+        "V2",
+        "V3",
+        "V4",
+        "V7",
+        "V13",
+        "V19",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "V29",
+        "V30",
+        "card_type",
+        "email_domain",
+        "device_type"
+      ],
+      [
+        "V2",
+        "V3",
+        "V4",
+        "V7",
+        "V13",
+        "V24",
+        "V25",
+        "V26",
+        "V27",
+        "V28",
+        "V29",
+        "V30",
+        "card_type",
+        "email_domain",
+        "device_type"
+      ]
+    ],
+    "stable_features": [
+      "V2",
+      "V3",
+      "V4",
+      "V7",
+      "V13",
+      "V25",
+      "V27",
+      "V28",
+      "V29",
+      "V30",
+      "card_type",
+      "email_domain",
+      "device_type"
+    ]
+  }
+}
