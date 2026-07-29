@@ -43,7 +43,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Run HFFL fusion experiments")
     parser.add_argument("--use-synthetic", action="store_true")
     parser.add_argument("--sample-size", type=int, default=50000)
-    parser.add_argument("--dataset", type=str, default="ieee_cis", choices=["ieee_cis", "ulb_european"])
+    parser.add_argument("--dataset", type=str, default="ulb_european", choices=["ieee_cis", "ulb_european", "paysim", "creditcard"])
     parser.add_argument("--n-folds", type=int, default=5)
     parser.add_argument("--optimize-weights", action="store_true", help="Run weight grid search on validation set")
     return parser.parse_args()
@@ -69,12 +69,13 @@ def main():
         logger.info(f"Loading {args.dataset} dataset...")
         if args.dataset == "ieee_cis":
             from src.data.download import load_ieee_cis
-            X, y = load_ieee_cis(config.RAW_DATA_DIR)
-            temporal_col = config.DATASETS["ieee_cis"]["temporal_column"]
+            X, y, temporal_col = load_ieee_cis(config.RAW_DATA_DIR)
+        elif args.dataset == "paysim":
+            from src.data.download import load_paysim
+            X, y, temporal_col = load_paysim(config.RAW_DATA_DIR, sample_size=args.sample_size)
         else:
             from src.data.download import load_ulb_european
-            X, y = load_ulb_european(config.RAW_DATA_DIR)
-            temporal_col = config.DATASETS["ulb_european"]["temporal_column"]
+            X, y, temporal_col = load_ulb_european(config.RAW_DATA_DIR, sample_size=args.sample_size)
 
     logger.info(f"Dataset shape: {X.shape} | Fraud rate: {y.mean():.4f}")
 

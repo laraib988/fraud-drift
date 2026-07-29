@@ -181,10 +181,20 @@ class SupervisedEnsemble(BaseEstimator, ClassifierMixin):
         self._check_is_fitted()
         X_arr = np.asarray(X)
 
-        probas_stack = np.stack(
-            [model.predict_proba(X_arr) for model in self.models_.values()],
-            axis=0,
-        )
+        model_probas = []
+        for model in self.models_.values():
+            p = model.predict_proba(X_arr)
+            if p.ndim == 1:
+                p = np.column_stack([1 - p, p])
+            elif p.shape[1] == 1:
+                classes = getattr(model, "classes_", [0])
+                if len(classes) > 0 and classes[0] == 1:
+                    p = np.column_stack([1 - p[:, 0], p[:, 0]])
+                else:
+                    p = np.column_stack([p[:, 0], np.zeros_like(p[:, 0])])
+            model_probas.append(p)
+
+        probas_stack = np.stack(model_probas, axis=0)
         # shape (n_models, n_samples, 2) → mean over axis 0
         return probas_stack.mean(axis=0)
 
@@ -261,3 +271,17 @@ class SupervisedEnsemble(BaseEstimator, ClassifierMixin):
             f"SupervisedEnsemble(models={self.model_names}, "
             f"voting='{self.voting}', fitted={self._is_fitted})"
         )
+
+
+def safe_predict_proba(model, X: Union[np.ndarray, pd.DataFrame]) -> np.ndarray:
+    """Safely extract P(fraud) (class 1), handling single-class training folds."""
+    probas = model.predict_proba(X)
+    if probas.ndim == 1:
+        return probas
+    if probas.shape[1] == 1:
+        classes = getattr(model, "classes_", [0])
+        if len(classes) > 0 and classes[0] == 1:
+            return probas[:, 0]
+        return np.zeros(probas.shape[0], dtype=float)
+    return probas[:, 1]
+

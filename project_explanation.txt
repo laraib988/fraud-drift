@@ -1,0 +1,151 @@
+================================================================================
+PROJECT OVERVIEW & EXPLANATION
+Project Title: A Hybrid Explainable Machine Learning Framework for Financial
+               Fraud Detection with Concept Drift Resilience
+================================================================================
+
+1. WHAT IS THIS PROJECT?
+--------------------------------------------------------------------------------
+This project is an advanced Artificial Intelligence (AI) and Machine Learning (ML)
+system designed to detect financial and credit card fraud in digital transactions.
+
+Financial fraud is a major problem for banks, online payment platforms, and 
+e-commerce systems. Fraudsters constantly change their strategies over time to 
+bypass traditional detection systems. This project solves that problem by 
+combining two types of Machine Learning (Supervised + Unsupervised), automatically 
+adapting when fraud patterns change (Concept Drift), and explaining WHY a 
+transaction was flagged as fraudulent (Explainable AI / SHAP).
+
+
+2. WHAT PROBLEMS DOES THIS PROJECT SOLVE?
+--------------------------------------------------------------------------------
+a) Extreme Class Imbalance:
+   In real life, fraudulent transactions make up less than 0.2% of all data. 
+   Normal machine learning models fail because almost everything is "normal". 
+   This project uses algorithms (SMOTE, ADASYN, Cost-Sensitive weights) to fix this.
+
+b) Concept Drift (Evolving Fraud Tactics):
+   Fraud tactics shift over time. A model trained on past data becomes less 
+   accurate in the future. This project uses real-time monitoring (ADWIN) to 
+   detect shifts and dynamically change model weights to maintain high detection rates.
+
+c) Black-Box Problem (Lack of Transparency):
+   Banks and regulators require explanations before blocking customer cards. 
+   This project uses SHAP (SHapley Additive exPlanations) to provide visual 
+   waterfall and beeswarm plots explaining exact reasons for every decision.
+
+d) Operational False Positive Rate (FPR) Limits:
+   Banks cannot block too many legitimate customer transactions. This project 
+   optimizes decision thresholds under strict operational FPR targets (0.1%, 0.5%, 1.0%).
+
+
+3. TECHNOLOGIES & LIBRARIES USED (TECH STACK)
+--------------------------------------------------------------------------------
+* Programming Language:
+  - Python 3.11
+
+* Machine Learning Frameworks:
+  - Scikit-Learn: Base machine learning models, scaling, and evaluation metrics.
+  - XGBoost & LightGBM: High-performance gradient-boosted decision trees.
+  - River: Streaming machine learning library used for ADWIN concept drift monitoring.
+
+* Data Preprocessing & Imbalance Correction:
+  - Imbalanced-Learn: SMOTE (Synthetic Minority Oversampling) and ADASYN algorithms.
+  - Pandas & NumPy: Data processing, numerical transformations, and matrix operations.
+
+* Explainability (XAI) & Visualization:
+  - SHAP: Local and global feature attribution explanations.
+  - Matplotlib & Seaborn: Generating Precision-Recall curves, drift plots, and weight logs.
+
+* Testing & Documentation Generation:
+  - Pytest: Automated unit testing (30 test cases).
+  - Python-Docx & Python-PPTX: Generating MS Word papers and PowerPoint slide decks.
+
+
+4. HOW THE PROJECT WORKS (STEP-BY-STEP PIPELINE)
+--------------------------------------------------------------------------------
+Step 1: Data Preparation & Preprocessing
+- Loads transaction datasets (PaySim, IEEE-CIS, ULB Credit Card).
+- Cleans missing values using median imputation.
+- Normalizes features using RobustScaler (resistant to transaction outliers).
+- Performs stateful Recursive Feature Elimination (RFE) using a Decision Tree 
+  to select only the most important features, reducing noise and speed latency.
+
+Step 2: Class Imbalance Mitigation
+- Applies SMOTE or ADASYN to synthetically balance minority fraud instances 
+  before model training.
+
+Step 3: Supervised Detection Layer
+- Builds a soft-voting ensemble combining Random Forest, XGBoost, LightGBM, 
+  and Logistic Regression to learn historical fraud signatures.
+
+Step 4: Unsupervised Anomaly Detection Layer
+- Trains an Isolation Forest on normal transaction profiles to generate a 
+  normalized outlier score between 0 and 1. This catches novel, unseen fraud.
+
+Step 5: Hybrid Fraud Fusion Layer (HFFL)
+- Blends supervised probabilities and unsupervised anomaly scores using a convex 
+  weighting formula:
+  F(x) = (w_supervised * P_supervised) + (w_anomaly * S_anomaly)
+
+Step 6: ADWIN Concept Drift Monitoring
+- Predictions are continuously monitored by river's ADWIN change detector.
+- Under normal stable conditions: w_supervised = 0.8 / w_anomaly = 0.2.
+- When concept drift occurs: weights shift to w_supervised = 0.4 / w_anomaly = 0.6 
+  to prioritize anomaly scores, boosting Recall to 93.25%.
+
+Step 7: Explainability & Statistical Validation
+- SHAP visualizes feature importances with a Jaccard explanation stability index of 0.9375.
+- The Friedman Test statistically validates performance differences (p-value = 0.0002 < 0.05).
+
+
+5. KEY RESULTS SUMMARY
+--------------------------------------------------------------------------------
+* Stable Conditions (Fold 0):
+  - Accuracy: 98.93%
+  - Precision: 100.00%
+  - Recall: 57.89%
+  - F1 Score: 73.33%
+
+* Active Concept Drift Conditions (Window 1):
+  - Accuracy: 52.16%
+  - Precision: 22.07%
+  - Recall: 93.25% (Weight shift successfully catches emerging fraud)
+  - F1 Score: 35.70%
+
+* Statistical Significance:
+  - Friedman Test: Chi-Square = 16.9000, p-value = 0.0002 (p < 0.05).
+
+
+6. HOW TO RUN THE PROJECT COMMANDS
+--------------------------------------------------------------------------------
+1) Activate Virtual Environment:
+   .venv\Scripts\Activate.ps1
+
+2) Run Complete End-to-End Pipeline:
+   python experiments/run_full_pipeline.py --use-synthetic --sample-size 3000 --n-folds 3
+
+3) Run Supervised Baselines:
+   python experiments/run_baselines.py --use-synthetic --sample-size 2500
+
+4) Run HFFL Fusion Experiment:
+   python experiments/run_fusion.py --use-synthetic --sample-size 2500
+
+5) Run Concept Drift Experiment:
+   python experiments/run_drift.py --use-synthetic --sample-size 2500
+
+6) Run SHAP Explainability Experiment:
+   python experiments/run_explainability.py --use-synthetic --sample-size 2500
+
+7) Run Automated Unit Tests:
+   pytest tests/
+
+
+7. OUTPUT FILE LOCATIONS
+--------------------------------------------------------------------------------
+* PDF Report: results/Hybrid_Fraud_Detection_Report.pdf
+* Word Paper (IEEE Format): results/IEEE_Masters_Dissertation_Paper.docx
+* PowerPoint Presentation: results/Hybrid_Fraud_Detection_Presentation_Professional.pptx
+* Generated Figures: results/figures/
+* Metric Summary Tables: results/tables/
+================================================================================

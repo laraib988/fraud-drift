@@ -35,7 +35,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Run the full fraud detection pipeline")
     parser.add_argument("--use-synthetic", action="store_true", help="Use synthetic data")
     parser.add_argument("--sample-size", type=int, default=10000, help="Sample size for synthetic data")
-    parser.add_argument("--dataset", type=str, default="ieee_cis", choices=["ieee_cis", "ulb_european"])
+    parser.add_argument("--dataset", type=str, default="ulb_european", choices=["ieee_cis", "ulb_european", "paysim", "creditcard"])
     parser.add_argument("--skip-baselines", action="store_true", help="Skip baseline experiments")
     parser.add_argument("--skip-explainability", action="store_true", help="Skip SHAP analysis")
     parser.add_argument("--n-folds", type=int, default=5, help="Number of time-series CV folds")

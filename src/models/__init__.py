@@ -10,13 +10,14 @@ Exports
 - ``HybridFraudFusionClassifier``  – ADWIN-driven adaptive fusion layer (HFFL)
 """
 
-from .supervised import get_model, SupervisedEnsemble
+from .supervised import get_model, SupervisedEnsemble, safe_predict_proba
 from .anomaly import AnomalyDetector
 from .fusion import HybridFraudFusionClassifier
 
 __all__ = [
     "get_model",
     "SupervisedEnsemble",
+    "safe_predict_proba",
     "AnomalyDetector",
     "HybridFraudFusionClassifier",
 ]

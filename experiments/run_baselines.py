@@ -26,7 +26,7 @@ import config
 from src.data.download import generate_synthetic_data
 from src.data.preprocess import FraudPreprocessor
 from src.data.balance import apply_smote, apply_adasyn, get_cost_sensitive_weights
-from src.models.supervised import get_model, SupervisedEnsemble
+from src.models.supervised import get_model, SupervisedEnsemble, safe_predict_proba
 from src.evaluation.metrics import compute_all_metrics, compute_fpr_at_threshold, measure_inference_time
 from src.evaluation.statistical import bootstrap_confidence_interval
 from src.visualization.plots import set_publication_style, plot_pr_curves, plot_model_comparison_bar
@@ -43,7 +43,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Run baseline supervised model experiments")
     parser.add_argument("--use-synthetic", action="store_true", help="Use synthetic data instead of real datasets")
     parser.add_argument("--sample-size", type=int, default=50000, help="Sample size for synthetic data")
-    parser.add_argument("--dataset", type=str, default="ieee_cis", choices=["ieee_cis", "ulb_european"],
+    parser.add_argument("--dataset", type=str, default="ulb_european", choices=["ieee_cis", "ulb_european", "paysim", "creditcard"],
                         help="Which real dataset to use")
     parser.add_argument("--n-folds", type=int, default=5, help="Number of time-series CV folds")
     parser.add_argument("--skip-smote", action="store_true", help="Skip SMOTE experiments")
@@ -78,7 +78,7 @@ def run_single_model_experiment(
     train_time = time.time() - start_time
 
     # Predict
-    y_proba = model.predict_proba(X_test)[:, 1]
+    y_proba = safe_predict_proba(model, X_test)
 
     # Compute all metrics
     metrics = compute_all_metrics(
@@ -124,12 +124,13 @@ def main():
         logger.info(f"Loading {args.dataset} dataset...")
         if args.dataset == "ieee_cis":
             from src.data.download import load_ieee_cis
-            X, y = load_ieee_cis(config.RAW_DATA_DIR)
-            temporal_col = config.DATASETS["ieee_cis"]["temporal_column"]
+            X, y, temporal_col = load_ieee_cis(config.RAW_DATA_DIR)
+        elif args.dataset == "paysim":
+            from src.data.download import load_paysim
+            X, y, temporal_col = load_paysim(config.RAW_DATA_DIR, sample_size=args.sample_size)
         else:
             from src.data.download import load_ulb_european
-            X, y = load_ulb_european(config.RAW_DATA_DIR)
-            temporal_col = config.DATASETS["ulb_european"]["temporal_column"]
+            X, y, temporal_col = load_ulb_european(config.RAW_DATA_DIR, sample_size=args.sample_size)
 
     logger.info(f"Dataset shape: {X.shape} | Fraud rate: {y.mean():.4f}")
 

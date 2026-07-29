@@ -1,23 +1,23 @@
 {
-  "timestamp": "2026-06-28T19:07:48.119099",
-  "mode": "synthetic",
-  "total_runtime_seconds": 113.9,
+  "timestamp": "2026-07-29T14:34:12.344973",
+  "mode": "creditcard",
+  "total_runtime_seconds": 155.7,
   "phases": {
     "baselines": {
-      "status": "success",
-      "elapsed": 51.7
+      "status": "failed",
+      "elapsed": 73.4
     },
     "fusion": {
       "status": "success",
-      "elapsed": 19.5
+      "elapsed": 32.7
     },
     "drift": {
       "status": "success",
-      "elapsed": 15.4
+      "elapsed": 23.0
     },
     "explainability": {
       "status": "success",
-      "elapsed": 18.7
+      "elapsed": 18.6
     },
     "statistical": {
       "status": "success",
